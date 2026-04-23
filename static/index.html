@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Guide</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🗺️</span>
+            <strong>PORTFOLIO</strong> GUIDE
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Majors</a>
+            <a href="#">Resources</a>
+            <a href="#">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>YOUR GUIDE TO EXTRAMURAL ACTIVITIES</h1>
+            <p>Find opportunities that amplify your academic path.</p>
+            
+            <div class="filters">
+                <label for="major-select"><strong>Sort by Major:</strong></label>
+                <select id="major-select">
+                    <option value="All">All Majors</option>
+                    <option value="Computer Science" selected>Computer Science</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Art">Art</option>
+                    <option value="Business">Business</option>
+                </select>
+                
+                <span class="filter-icon">⚗️</span>
+                
+                <div class="search-container">
+                    <span>🔍</span>
+                    <input type="text" id="search-input" placeholder="Search for Keywords">
+                </div>
+            </div>
+        </section>
+
+        <section class="activities-section">
+            <h2>EXPLORE EXTRAMURAL OPPORTUNITIES</h2>
+            <div class="grid-container" id="activities-grid">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2023 Guide Portfolio Guide</p>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
