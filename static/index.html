@@ -13,55 +13,181 @@
             <strong>PORTFOLIO</strong> GUIDE
         </div>
         <nav>
-            <a href="#">Home</a>
-            <a href="#">Majors</a>
-            <a href="#">Resources</a>
-            <a href="#">About</a>
+            <a href="#" id="nav-home">Home</a>
+            <a href="#" id="nav-liked">Liked</a>
+            <a href="#about" id="nav-about">About</a>
         </nav>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+        <div id="auth-nav" class="auth-nav"></div>
     </header>
 
     <main>
         <section class="hero">
-            <h1>YOUR GUIDE TO EXTRAMURAL ACTIVITIES</h1>
-            <p>Find opportunities that amplify your academic path.</p>
-            
+            <h1>YOUR GUIDE TO EXTRACURRICULAR ACTIVITIES</h1>
+            <p>Find opportunities that amplify your academic path and build your portfolio.</p>
+
             <div class="filters">
-                <label for="major-select"><strong>Sort by Major:</strong></label>
+                <label for="major-select"><strong>Filter by Major:</strong></label>
                 <select id="major-select">
                     <option value="All">All Majors</option>
                     <option value="Computer Science" selected>Computer Science</option>
                     <option value="Economics">Economics</option>
-                    <option value="Engineering">Engineering</option>
-                    <option value="Biology">Biology</option>
-                    <option value="Art">Art</option>
                     <option value="Business">Business</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Statistics">Statistics</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Pre-Medicine">Pre-Medicine</option>
+                    <option value="Public Health">Public Health</option>
+                    <option value="Environmental Science">Environmental Science</option>
+                    <option value="Psychology">Psychology</option>
+                    <option value="Neuroscience">Neuroscience</option>
+                    <option value="Political Science">Political Science</option>
+                    <option value="International Studies">International Studies</option>
+                    <option value="Philosophy">Philosophy</option>
+                    <option value="Sociology">Sociology</option>
+                    <option value="Communication">Communication</option>
+                    <option value="Journalism">Journalism</option>
+                    <option value="English">English</option>
+                    <option value="Writing">Writing</option>
+                    <option value="Art">Art</option>
+                    <option value="Design">Design</option>
+                    <option value="Music">Music</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Law">Law</option>
                 </select>
-                
-                <span class="filter-icon">⚗️</span>
-                
+
+                <span class="filter-divider">⚗️</span>
+
                 <div class="search-container">
                     <span>🔍</span>
-                    <input type="text" id="search-input" placeholder="Search for Keywords">
+                    <input type="text" id="search-input" placeholder="Search activities or skills...">
                 </div>
             </div>
         </section>
 
         <section class="activities-section">
-            <h2>EXPLORE EXTRAMURAL OPPORTUNITIES</h2>
-            <div class="grid-container" id="activities-grid">
+            <div class="section-header">
+                <h2 id="section-title">EXPLORE EXTRACURRICULAR OPPORTUNITIES</h2>
+                <span class="activity-count" id="activity-count"></span>
+            </div>
+            <div class="liked-banner" id="liked-banner" style="display:none;">
+                <span>❤️ Your saved activities</span>
+                <button class="liked-back-btn" id="liked-back">← Back to all</button>
+            </div>
+            <div class="grid-container" id="activities-grid"></div>
+            <div class="empty-state" id="empty-state" style="display:none;">
+                <span>🔎</span>
+                <p id="empty-msg">No activities found. Try a different major or keyword.</p>
+            </div>
+        </section>
+        <section class="about-section" id="about">
+            <div class="about-inner">
+                <div class="about-block">
+                    <div class="about-icon-wrap">🎯</div>
+                    <h3>The Problem</h3>
+                    <p>Students often miss valuable opportunities because they don't know which clubs, labs, and teams align with their major or career goals. Information is scattered, hard to find, and rarely tailored to your field of study.</p>
                 </div>
+                <div class="about-arrow">→</div>
+                <div class="about-block">
+                    <div class="about-icon-wrap">💡</div>
+                    <h3>Our Solution</h3>
+                    <p>Portfolio Guide lets you filter, explore, and save extracurricular activities matched to your academic path — schedules, skills, and join instructions all in one place. We built this so no student misses an opportunity that could shape their career.</p>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer>
-        <p>© 2023 Guide Portfolio Guide</p>
-        <div class="footer-links">
-            <a href="#">Terms</a>
-            <a href="#">Privacy</a>
-            <a href="#">Contact</a>
-        </div>
+        <p>© 2026 Portfolio Guide</p>
     </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-heading">
+        <div class="modal auth-modal">
+            <button class="modal-close" id="auth-modal-close" aria-label="Close">✕</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login">Log In</button>
+                <button class="auth-tab" id="tab-register">Register</button>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <h2 class="auth-title" id="auth-modal-heading">Welcome back</h2>
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+                <p class="auth-error" id="login-error"></p>
+                <button type="submit" class="btn-auth">Log In</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="switch-to-register">Register →</a></p>
+            </form>
+
+            <form id="register-form" class="auth-form" style="display:none;">
+                <h2 class="auth-title">Create an account</h2>
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" placeholder="3–20 characters, letters/numbers/_" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="At least 6 characters" autocomplete="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" placeholder="Repeat your password" autocomplete="new-password" required>
+                </div>
+                <p class="auth-error" id="register-error"></p>
+                <button type="submit" class="btn-auth">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="switch-to-login">Log In →</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Activity Detail Modal -->
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+            <div class="modal-header">
+                <span class="modal-icon" id="modal-icon"></span>
+                <div>
+                    <h2 id="modal-title"></h2>
+                    <div id="modal-majors"></div>
+                </div>
+            </div>
+            <p class="modal-description" id="modal-description"></p>
+            <div class="modal-grid">
+                <div class="modal-info-block">
+                    <span class="modal-info-label">⏱ Time Commitment</span>
+                    <span class="modal-info-value" id="modal-commitment"></span>
+                </div>
+                <div class="modal-info-block">
+                    <span class="modal-info-label">📅 Meeting Schedule</span>
+                    <span class="modal-info-value" id="modal-schedule"></span>
+                </div>
+            </div>
+            <div class="modal-section">
+                <span class="modal-info-label">🎯 Skills You'll Gain</span>
+                <div id="modal-skills" style="margin-top: 8px;"></div>
+            </div>
+            <div class="modal-section">
+                <span class="modal-info-label">✅ How to Join</span>
+                <p class="modal-join-text" id="modal-join"></p>
+            </div>
+        </div>
+    </div>
 
     <script src="/static/script.js"></script>
 </body>
 </html>
+
